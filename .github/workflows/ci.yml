@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["main","master","mainline","develop"]
+  pull_request:
+    branches: ["main","master","mainline","develop"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.25.x'
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/go-build
+            ${{ env.GOMODCACHE }}
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+
+      - name: Install tools
+        run: |
+          go install golang.org/x/tools/cmd/goimports@latest || true
+
+      - name: Run go fmt (check)
+        run: |
+          echo "Checking formatting..."
+          test -z "$(gofmt -l .)" || (gofmt -l . && echo "Run 'gofmt -w .' to format" && exit 1)
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run tests
+        run: go test ./... -v
+
+      - name: Build
+        run: go build ./...
+
+      - name: Summary
+        run: echo "CI completed"

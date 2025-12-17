@@ -1,0 +1,121 @@
+# ====================================
+# LinkedIn Automation - Git Ignore
+# ====================================
+
+# Data files (contains sensitive profile data)
+data/
+user-data/
+*.json
+!go.mod
+!go.sum
+
+# Environment variables (contains credentials)
+.env
+.env.local
+.env.*.local
+
+# ====================================
+# Go
+# ====================================
+
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+
+# Go workspace file
+go.work
+
+# Dependency directories
+vendor/
+
+# ====================================
+# IDE & Editors
+# ====================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA / GoLand
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ====================================
+# Operating Systems
+# ====================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ====================================
+# Logs & Temporary Files
+# ====================================
+
+# Application logs
+*.log
+logs/
+bot.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# ====================================
+# Build & Deployment
+# ====================================
+
+# Build outputs
+build/
+dist/
+
+# Docker
+docker-compose.override.yml
+
+# ====================================
+# Backup files
+# ====================================
+
+*.bak
+*.backup
+*.old

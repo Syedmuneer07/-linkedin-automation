@@ -55,6 +55,38 @@ make run
 # Or build and run
 make build
 ./bin/linkedin-bot
+
+# Run the API server + simple UI
+
+# Option A: Simple dev JWT login
+# - Set ADMIN_USER and ADMIN_PASSWORD to enable JWT login.
+# - Optionally set JWT_SECRET to change the signing key.
+# Example (PowerShell):
+$env:ADMIN_USER='admin'; $env:ADMIN_PASSWORD='pass'; go run ./cmd/server --addr :8080
+
+# Option B: Use ADMIN_TOKEN (legacy dev mode)
+# - If you prefer the old static token mode, set ADMIN_TOKEN and the UI/API will accept it.
+$env:ADMIN_TOKEN='s3cr3t'; go run ./cmd/server --addr :8080
+
+# Persistent job store
+# By default the server will persist jobs to 'data/jobs.db' using BoltDB. To change it, set JOB_DB_PATH:
+$env:JOB_DB_PATH='data/jobs.db'
+# If the DB cannot be opened the server falls back to an in-memory queue (no persistence).
+
+# Or build and run
+go build -o bin/linkedin-server ./cmd/server
+# Run with JWT auth
+ADMIN_USER='admin' ADMIN_PASSWORD='pass' ./bin/linkedin-server :8080
+
+# Open http://localhost:8080/ to access the web UI
+
+# API endpoints
+# GET /api/pending - list pending profiles (auth required when ADMIN_USER set)
+# GET /api/contacted - list contacted profiles (auth required when ADMIN_USER set)
+# POST /api/connect - enqueue a connect job; body: {"url":"..."} (admin only)
+# GET /api/jobs - list queued/running/completed jobs (admin only)
+# GET /api/job?id=<jobid> - get job status (admin only)
+# GET /api/events - SSE endpoint for real-time job events. When using JWT, connect with /api/events?token=<jwt> or send Authorization header (EventSource cannot set headers, so query param is supported).
 📁 Project Structure
 linkedin-automation/
 ├── cmd/

@@ -8,7 +8,6 @@ import (
 	"github.com/joho/godotenv"
 )
 
-
 func main() {
 	// Load .env file
 	if err := godotenv.Load(); err != nil {

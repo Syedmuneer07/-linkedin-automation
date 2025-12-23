@@ -5,11 +5,11 @@ import (
 	"log"
 	"os"
 	"time"
-		
-	"github.com/go-rod/rod"
+
 	"github.com/Syedmuneer07/linkedin-automation/internal/browser"
 	"github.com/Syedmuneer07/linkedin-automation/internal/config"
 	"github.com/Syedmuneer07/linkedin-automation/internal/storage"
+	"github.com/go-rod/rod"
 )
 
 type Bot struct {
@@ -103,10 +103,10 @@ func (b *Bot) Run() error {
 		}
 
 		// Wait between requests (with progress indicator)
-		waitSeconds := b.config.MinDelaySeconds + 
+		waitSeconds := b.config.MinDelaySeconds +
 			(b.config.MaxDelaySeconds-b.config.MinDelaySeconds)/2
 		log.Printf("⏳ Waiting %d seconds before next request...", waitSeconds)
-		
+
 		b.humanBehavior.RandomDelay(
 			b.config.MinDelaySeconds*1000,
 			b.config.MaxDelaySeconds*1000,

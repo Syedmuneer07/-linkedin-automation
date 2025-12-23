@@ -3,12 +3,11 @@ package bot
 import (
 	"fmt"
 	"log"
-	"regexp"
 	"strings"
 	"time"
 
-	"github.com/go-rod/rod"
 	"github.com/Syedmuneer07/linkedin-automation/internal/storage"
+	"github.com/go-rod/rod"
 )
 
 // SearchProfiles searches for profiles by criteria
@@ -76,7 +75,7 @@ func (b *Bot) SearchProfiles(keywords, location string, maxPages int) ([]*storag
 	}
 
 	log.Printf("Search complete: found %d unique profiles", len(foundProfiles))
-	
+
 	// Save profiles to disk
 	if err := b.profileStore.Save(); err != nil {
 		log.Printf("Warning: Could not save profiles: %v", err)
@@ -91,24 +90,52 @@ func (b *Bot) extractProfileData(element *rod.Element) (url, name, title string)
 	linkElem, err := element.Element("a.app-aware-link")
 	if err == nil {
 		href := linkElem.MustProperty("href").String()
-		// Extract clean profile URL
-		re := regexp.MustCompile(`https://www\.linkedin\.com/in/[^/\?]+`)
-		if matches := re.FindString(href); matches != "" {
-			url = matches
-		}
+		// Use testable parser for the strings
+		u, n, t := parseProfileFromStrings(href, "", "")
+		url = u
+		name = n
+		title = t
 	}
 
 	// Extract name
 	nameElem, err := element.Element(".entity-result__title-text a span[aria-hidden='true']")
 	if err == nil {
-		name = strings.TrimSpace(nameElem.MustText())
+		nameText := strings.TrimSpace(nameElem.MustText())
+		_, n, _ := parseProfileFromStrings("", nameText, "")
+		name = n
 	}
 
 	// Extract title
 	titleElem, err := element.Element(".entity-result__primary-subtitle")
 	if err == nil {
-		title = strings.TrimSpace(titleElem.MustText())
+		titleText := strings.TrimSpace(titleElem.MustText())
+		_, _, t := parseProfileFromStrings("", "", titleText)
+		title = t
 	}
 
 	return url, name, title
+}
+
+// parseProfileFromStrings is a small, testable helper that extracts the canonical
+// LinkedIn profile URL and normalizes name/title strings. It accepts any of the
+// three fields; callers can pass only the ones they have.
+func parseProfileFromStrings(href, nameText, titleText string) (url, name, title string) {
+	// Extract clean profile URL (robust to trailing slashes and query params)
+	if href != "" {
+		clean := strings.Split(href, "?")[0]
+		clean = strings.TrimSuffix(clean, "/")
+		if strings.HasPrefix(clean, "https://www.linkedin.com/in/") {
+			url = clean
+		}
+	}
+
+	if nameText != "" {
+		name = strings.TrimSpace(nameText)
+	}
+
+	if titleText != "" {
+		title = strings.TrimSpace(titleText)
+	}
+
+	return
 }

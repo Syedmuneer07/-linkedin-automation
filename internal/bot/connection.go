@@ -36,7 +36,7 @@ func (b *Bot) SendConnectionRequest(profile *storage.Profile) error {
 	b.humanBehavior.RandomDelay(1000, 2000)
 
 	// Prepare personalized note
-	note := strings.ReplaceAll(b.config.MessageTemplate, "{name}", profile.Name)
+	note := FormatMessage(b.config.MessageTemplate, profile.Name)
 
 	// Check if note dialog appears
 	addNoteBtn, err := b.page.Timeout(3 * time.Second).Element("button[aria-label*='Add a note']")
@@ -78,4 +78,9 @@ func (b *Bot) GetPendingProfiles() []*storage.Profile {
 // GetContactedProfiles returns profiles that have been contacted
 func (b *Bot) GetContactedProfiles() []*storage.Profile {
 	return b.profileStore.GetContacted()
+}
+
+// FormatMessage replaces placeholders in the message template
+func FormatMessage(template, name string) string {
+	return strings.ReplaceAll(template, "{name}", name)
 }

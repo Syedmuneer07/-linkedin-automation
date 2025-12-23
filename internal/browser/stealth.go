@@ -1,11 +1,11 @@
 package browser
 
 import (
+	"github.com/Syedmuneer07/linkedin-automation/internal/config"
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/launcher"
 	"github.com/go-rod/rod/lib/proto"
 	"github.com/go-rod/stealth"
-	"github.com/Syedmuneer07/linkedin-automation/internal/config"
 )
 
 // InitStealth initializes a browser with anti-detection measures

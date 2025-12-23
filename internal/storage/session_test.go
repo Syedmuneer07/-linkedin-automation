@@ -14,13 +14,13 @@ func TestSessionStore_SaveLoadAndValidity(t *testing.T) {
 	ss := NewSessionStore(file)
 	cookies := []*proto.NetworkCookie{
 		{
-			Name:  "li_at",
-			Value: "secrettoken",
-			Domain: ".linkedin.com",
-			Path:  "/",
-			Expires: 32503680000, // year 3000
+			Name:     "li_at",
+			Value:    "secrettoken",
+			Domain:   ".linkedin.com",
+			Path:     "/",
+			Expires:  32503680000, // year 3000
 			HTTPOnly: true,
-			Secure: true,
+			Secure:   true,
 		},
 	}
 
